@@ -1,4 +1,6 @@
-//Video time : 1:47
+//Video time : 2:16
 //Link : https://youtu.be/JcQCORJ3Xr0
-//https://youtu.be/JcQCORJ3Xr0?list=PLTTKuAtdTD2M&t=7013
+
+
+//https://youtu.be/JcQCORJ3Xr0?t=8142
 
