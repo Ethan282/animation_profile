@@ -1,10 +1,19 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import ParticlesBg from '../components/ParticlesBg'
+import ParticlesBg from '../components/ParticlesBg';
+import { FaLinkedin, FaGithub } from "react-icons/fa";
+import { label } from 'framer-motion/client';
+//import { href } from 'react-router-dom';
+
+const socials = [
+  { Icon: FaLinkedin, label: 'Linkedin', href: "https://www.linkedin.com/in/tufan-dutta-389938159/" },
+  { Icon: FaGithub, label: 'GitHub', href: "https://github.com/Ethan282" },
+
+]
 
 const Home = () => {
 
-  const roles = useMemo(() => ['Frontend Developer', 'Softwar Developer', 'Angular Developer' , 'React Developer'], []);
+  const roles = useMemo(() => ['Frontend Developer', 'Softwar Developer', 'Angular Developer', 'React Developer'], []);
   const [index, setIndex] = useState(0);
   const [subIndex, setSubIndex] = useState(0);
   const [deleting, setDeleting] = useState(false);
@@ -56,7 +65,7 @@ const Home = () => {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className=' mb-3 text-xl sm:text-2xl md:text-3xl font-semibold lg:text-4xl text-white tracking-wide min-h-[1.6em] '>
+              className=' pt-10 mb-3 text-xl sm:text-2xl md:text-3xl font-semibold lg:text-4xl text-white tracking-wide min-h-[1.6em] '>
               <span>
                 {roles[index].substring(0, subIndex)}
               </span>
@@ -83,6 +92,31 @@ const Home = () => {
               className=' mt-6 text-base sm:text-lg md:text-xl  text-gray-300 mx-auto lg:mx-0'>
               I am a skilled Frontend developer with [5years +] of experience in building dynamic web applications. Proficient in Angular frameworks & React.
             </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.4, duration: 0.8 }}
+              className=' mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-6   '>
+              <a href='#project' className='px-6 py-3 rounded-full font-medium text-lg 
+              bg-linear-to-r from-[#1cd8d2] via-[#00bf8f] to-[#302b63] shadow-lg hover:scale-105 transition-all ' >View My Work</a>
+
+              <a href='/tufan_resume.pdf'
+                download
+                className='px-6 py-3 rounded-full font-medium text-lg  text-black bg-white hover:bg-gray-200 shadow-lg hover:scale-105 transition-all '
+              >My Resume</a>
+
+            </motion.div>
+
+            <div className='mt-10 flex gap-5 text-2xl md:text-3xl justify-center lg:justify-start'>
+              {socials.map(({ Icon, label, href }) => (
+                <a href={href}
+                  key={label} target='_blank' rel='noopener noreferrer' className=' hover:scale-105 text-gray-300'>
+                  <Icon /> </a>
+              ))
+              }
+
+            </div>
           </div>
 
         </div>
