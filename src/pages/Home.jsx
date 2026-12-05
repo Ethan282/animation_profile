@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import ParticlesBg from '../components/ParticlesBg';
 import { FaLinkedin, FaGithub } from "react-icons/fa";
 import { label } from 'framer-motion/client';
+import avator from '../assets/avtor.png'
 //import { href } from 'react-router-dom';
 
 const socials = [
@@ -120,6 +121,30 @@ const Home = () => {
           </div>
 
         </div>
+
+        <div
+        className=' absolute hidden lg:block top-1/2 -translate-y-1/2  pointer-events-none '
+        style={{
+          right:"1px",
+          width:"min(22vw, 410px)",
+          height:"min(40vw,760px)",
+          borderRadius:"50%",
+          filter: "blur(38px)",
+          opacity:0.32,
+          background:"conic-gradient( from 0deg, #1cd8d2 , #00bf8f , #302b63 , #1cd8d2)"
+
+        }}
+        />
+
+        <div className=' relative hidden lg:block ' >
+          <motion.img
+            initial={{ opacity: 0, y: 40, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ delay: 0.2, duration: 0.8 }}
+            src={avator} alt="" className=' absolute top-1/2 -translate-y-1/2  object-center select-none pointer-events-none   min-w-[(45vw, 780px)] max-h-[90vh] ' />
+
+        </div>
+
 
       </div>
     </section>
