@@ -2,6 +2,7 @@ import CustomCursor from './components/CustomCursor'
 import IntroAnimaltion from './components/IntroAnimaltion'
 import Navber from './components/Navber'
 import Home from './pages/Home'
+import About from './pages/About'
 import {useState} from 'react'
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
       {/* <ParticlesBg/> */}
     <Navber/>
     <Home/>
+    <About/>
     </div>
       }
     </>
